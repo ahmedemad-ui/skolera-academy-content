@@ -9,6 +9,24 @@
       "category": "الحضور والغياب",
       "title": "تسجيل غياب الطلاب يدوي",
       "file": "lessons/lms/lms-admin-attendance-manual.pdf"
+    },
+    {
+      "id": "lms-admin-announcements-send",
+      "system": "LMS",
+      "type": "school",
+      "role": "admin",
+      "category": "الإعلانات",
+      "title": "إرسال إعلان جديد",
+      "file": "lessons/lms/lms-admin-announcements-send.pdf"
+    },
+    {
+      "id": "lms-admin-courses-view",
+      "system": "LMS",
+      "type": "school",
+      "role": "admin",
+      "category": "المواد",
+      "title": "عرض المواد ومتابعة المدرسين",
+      "file": "lessons/lms/lms-admin-courses-view.pdf"
     }
   ]
 }
