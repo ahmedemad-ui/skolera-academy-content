@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "lessons": [
+    {
+      "id": "lms-admin-attendance-manual",
+      "system": "LMS",
+      "type": "school",
+      "role": "admin",
+      "category": "الحضور والغياب",
+      "title": "تسجيل غياب الطلاب يدوي",
+      "file": "lessons/lms/lms-admin-attendance-manual.pdf"
+    }
+  ]
+}
