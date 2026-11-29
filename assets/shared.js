@@ -101,8 +101,9 @@
     if (!persona) return false;
     return !!(persona.all || persona.roles[system]);
   }
+  // الدرس ممكن يبقى لأكتر من دور (مثلاً مدرس وإداري) فبيتفتح عند الاتنين
   function canSee(persona, type, l) {
-    return l.type === type && canSeeRole(persona, l.system, l.role);
+    return l.type === type && (l.roles || [l.role]).some((r) => canSeeRole(persona, l.system, r));
   }
 
   // ===== رحلة أول أسبوع (الافتراضي – ممكن تتغير من journeys في lessons.json) =====
@@ -152,7 +153,9 @@
     lessons.forEach((l) => {
       l.system = String(l.system || 'LMS').toUpperCase() === 'ERP' ? 'ERP' : 'LMS';
       l.type = l.type === 'university' ? 'university' : 'school';
-      l.role = roleKey(l.system, l.role);
+      const rs = Array.isArray(l.roles) ? l.roles : Array.isArray(l.role) ? l.role : [l.role];
+      l.roles = rs.filter(Boolean).map((r) => roleKey(l.system, r)).filter((r, i, a) => a.indexOf(r) === i);
+      l.role = l.roles[0];
       if (!Array.isArray(l.related)) l.related = [];
       if (!Array.isArray(l.keywords)) l.keywords = typeof l.keywords === 'string' ? l.keywords.split(/[,،\s]+/) : [];
       l.description = typeof l.description === 'string' ? l.description.trim() : '';
@@ -182,13 +185,26 @@
     if (n <= 10) return n + ' خطوات';
     return n + ' خطوة';
   }
+  function roleNames(l) {
+    return (l.roles || [l.role]).map((k) => roleOf(l.system, k)).filter(Boolean).map((r) => r.n);
+  }
+  const DEF = { 'إداري': 'الإداري', 'رئيس قسم': 'رئيس القسم', 'مدرس': 'المدرس', 'طالب': 'الطالب', 'ولي أمر': 'ولي الأمر', 'شئون طلاب': 'شئون الطلاب', 'حسابات': 'الحسابات', 'قبول': 'القبول', 'خدمات': 'الخدمات', 'أدمن': 'الأدمن' };
+  function forWho(l) {
+    const d = roleNames(l).map((n) => DEF[n] || n);
+    if (!d.length) return '';
+    const first = d[0].startsWith('ال') ? 'لل' + d[0].slice(2) : 'لـ' + d[0];
+    const rest = d.slice(1);
+    return first + (rest.length ? (rest.length > 1 ? '، ' + rest.slice(0, -1).join('، ') : '') + ' و' + rest[rest.length - 1] : '');
+  }
+  function joinAr(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join('، ') + ' و' + a[a.length - 1]; }
   function pathLine(l) {
-    const r = roleOf(l.system, l.role);
-    return [l.system, r ? r.acc : '', l.category ? 'قسم ' + l.category : ''].filter(Boolean).join(' – ');
+    const rs = l.roles || [l.role];
+    const r = roleOf(l.system, rs[0]);
+    const who = rs.length > 1 ? forWho(l) : (r ? r.acc : '');
+    return [l.system, who, l.category ? 'قسم ' + l.category : ''].filter(Boolean).join(' – ');
   }
   function crumb(l) {
-    const r = roleOf(l.system, l.role);
-    return [SYSTEMS[l.system].label, r ? r.n : '', l.category].filter(Boolean).join(' ‹ ');
+    return [SYSTEMS[l.system].label, joinAr(roleNames(l)), l.category].filter(Boolean).join(' ‹ ');
   }
 
   // ===== لينكات =====
@@ -271,7 +287,7 @@
   function lessonIndex(l) {
     const r = roleOf(l.system, l.role);
     const tags = (l.tags || []).map((t) => t.replace(/_/g, ' ')).join(' ');
-    const text = [l.title, l.category, (l.keywords || []).join(' '), tags, l.description || '', r ? r.n : '', l.system].join(' ');
+    const text = [l.title, l.category, (l.keywords || []).join(' '), tags, l.description || '', roleNames(l).join(' '), l.system].join(' ');
     const t = tokens(text);
     return { words: t, roots: t.map(root3), title: tokens(l.title) };
   }
