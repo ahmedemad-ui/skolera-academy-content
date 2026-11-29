@@ -76,6 +76,35 @@
     return r ? r.key : key;
   }
 
+  // ===== أنا مين؟ (بيتختار من شاشة الدخول) =====
+  // كل واحد بيشوف دروسه بس، والأدمن بيشوف كل الدروس
+  const PERSONAS = [
+    { key: 'teacher', n: 'مدرس', c: '#0B7F60', i: I.cap, roles: { LMS: ['teacher'] } },
+    { key: 'admin', n: 'إداري', c: '#4C5BD4', i: I.board, roles: { LMS: ['admin'] } },
+    { key: 'head', n: 'رئيس قسم', c: '#B4690E', i: I.layers, roles: { LMS: ['head'] } },
+    { key: 'student', n: 'طالب', c: '#0F7F99', i: I.book, roles: { LMS: ['student'] } },
+    { key: 'parent', n: 'ولي أمر', c: '#B8405E', i: I.heart, roles: { LMS: ['parent'] } },
+    { key: 'affairs', n: 'شئون طلاب', c: '#0F7F99', i: I.users, roles: { ERP: ['affairs'] } },
+    { key: 'accounts', n: 'حسابات', c: '#B4690E', i: I.coin, roles: { ERP: ['accounts'] } },
+    { key: 'hr', n: 'HR', c: '#B8405E', i: I.users, roles: { ERP: ['hr'] } },
+    { key: 'admission', n: 'قبول', c: '#4C5BD4', i: I.door, roles: { ERP: ['admission'] } },
+    { key: 'services', n: 'خدمات', c: '#0B7F60', i: I.tool, roles: { ERP: ['services'] } },
+    { key: 'super', n: 'أدمن', c: '#3E5C8A', i: I.shield, all: true },
+  ];
+  function personaOf(key) { return PERSONAS.find((p) => p.key === key) || null; }
+  function canSeeRole(persona, system, role) {
+    if (!persona) return false;
+    if (persona.all) return true;
+    return !!(persona.roles[system] && persona.roles[system].includes(role));
+  }
+  function canSeeSystem(persona, system) {
+    if (!persona) return false;
+    return !!(persona.all || persona.roles[system]);
+  }
+  function canSee(persona, type, l) {
+    return l.type === type && canSeeRole(persona, l.system, l.role);
+  }
+
   // ===== رحلة أول أسبوع (الافتراضي – ممكن تتغير من journeys في lessons.json) =====
   const JOURNEYS = {
     'LMS:admin': [
@@ -126,6 +155,9 @@
       l.role = roleKey(l.system, l.role);
       if (!Array.isArray(l.related)) l.related = [];
       if (!Array.isArray(l.keywords)) l.keywords = typeof l.keywords === 'string' ? l.keywords.split(/[,،\s]+/) : [];
+      l.description = typeof l.description === 'string' ? l.description.trim() : '';
+      const tg = Array.isArray(l.tags) ? l.tags : typeof l.tags === 'string' ? l.tags.split(/[\s,،]+/) : [];
+      l.tags = tg.map((t) => String(t).replace(/^#+/, '').trim()).filter(Boolean);
     });
     return {
       version: d.version || 2,
@@ -228,7 +260,7 @@
     return w;
   }
   function tokens(s) {
-    return norm(s).split(/[^\p{L}\p{N}]+/u).filter((w) => w && !STOP.has(w)).map(stem).filter((w) => w.length > 1);
+    return norm(s).replace(/_/g, ' ').split(/[^\p{L}\p{N}]+/u).filter((w) => w && !STOP.has(w)).map(stem).filter((w) => w.length > 1);
   }
   // يطابق "اسجل/بسجل" مع "تسجيل"، و"غياب" مع "الغياب"
   function root3(w) {
@@ -238,7 +270,8 @@
   }
   function lessonIndex(l) {
     const r = roleOf(l.system, l.role);
-    const text = [l.title, l.category, (l.keywords || []).join(' '), r ? r.n : '', l.system].join(' ');
+    const tags = (l.tags || []).map((t) => t.replace(/_/g, ' ')).join(' ');
+    const text = [l.title, l.category, (l.keywords || []).join(' '), tags, l.description || '', r ? r.n : '', l.system].join(' ');
     const t = tokens(text);
     return { words: t, roots: t.map(root3), title: tokens(l.title) };
   }
@@ -277,6 +310,7 @@
 
   root.Compass = {
     CONFIG, I, SYSTEMS, TYPES, ROLES, roleOf, roleKey, BUTTONS,
+    PERSONAS, personaOf, canSee, canSeeRole, canSeeSystem,
     normalizeData, journeyFor, stepsText, pathLine, crumb,
     pdfUrl, pdfDirectUrl, originalUrl, videoUrl, lessonUrl, waLink, shareText, requestText, requestLink,
     search, tokens, glyphsHTML, esc, PAL,
