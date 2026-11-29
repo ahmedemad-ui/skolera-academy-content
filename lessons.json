@@ -1,5 +1,17 @@
 {
-  "version": 1,
+  "version": 2,
+  "buttons": {
+    "pdf": {
+      "label": "📄 الشرح خطوة بخطوة (PDF)"
+    },
+    "video": {
+      "label": "🎬 فيديو الشرح المختصر",
+      "soon": "الفيديو جاي قريب"
+    },
+    "original": {
+      "label": "▶️ الفيديو الأصلي الكامل من سكوليرا"
+    }
+  },
   "lessons": [
     {
       "id": "lms-admin-attendance-manual",
@@ -8,7 +20,12 @@
       "role": "admin",
       "category": "الحضور والغياب",
       "title": "تسجيل غياب الطلاب يدوي",
-      "file": "lessons/lms/lms-admin-attendance-manual.pdf"
+      "pdf": "lessons/lms/lms-admin-attendance-manual.pdf",
+      "video": null,
+      "original": {
+        "youtube_id": "2Vf9UovmjR8",
+        "start": 0
+      }
     },
     {
       "id": "lms-admin-announcements-send",
@@ -17,7 +34,12 @@
       "role": "admin",
       "category": "الإعلانات",
       "title": "إرسال إعلان جديد",
-      "file": "lessons/lms/lms-admin-announcements-send.pdf"
+      "pdf": "lessons/lms/lms-admin-announcements-send.pdf",
+      "video": null,
+      "original": {
+        "youtube_id": "w7FeY-o7LIw",
+        "start": 0
+      }
     },
     {
       "id": "lms-admin-courses-view",
@@ -26,7 +48,12 @@
       "role": "admin",
       "category": "المواد",
       "title": "عرض المواد ومتابعة المدرسين",
-      "file": "lessons/lms/lms-admin-courses-view.pdf"
+      "pdf": "lessons/lms/lms-admin-courses-view.pdf",
+      "video": null,
+      "original": {
+        "youtube_id": "ueIh0HB8w6Q",
+        "start": 0
+      }
     }
   ]
 }
