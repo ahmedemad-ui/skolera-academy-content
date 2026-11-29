@@ -25,7 +25,22 @@
       "original": {
         "youtube_id": "2Vf9UovmjR8",
         "start": 0
-      }
+      },
+      "steps": 6,
+      "related": [
+        "lms-admin-announcements-send",
+        "lms-admin-courses-view"
+      ],
+      "keywords": [
+        "غياب",
+        "حضور",
+        "تسجيل",
+        "اسجل",
+        "كشف",
+        "الطلاب",
+        "يدوي",
+        "attendance"
+      ]
     },
     {
       "id": "lms-admin-announcements-send",
@@ -39,7 +54,22 @@
       "original": {
         "youtube_id": "w7FeY-o7LIw",
         "start": 0
-      }
+      },
+      "steps": 4,
+      "related": [
+        "lms-admin-attendance-manual",
+        "lms-admin-courses-view"
+      ],
+      "keywords": [
+        "اعلان",
+        "إعلان",
+        "إعلانات",
+        "ابعت",
+        "ارسال",
+        "رسالة",
+        "تنبيه",
+        "announcement"
+      ]
     },
     {
       "id": "lms-admin-courses-view",
@@ -53,7 +83,20 @@
       "original": {
         "youtube_id": "ueIh0HB8w6Q",
         "start": 0
-      }
+      },
+      "steps": 5,
+      "related": [
+        "lms-admin-attendance-manual",
+        "lms-admin-announcements-send"
+      ],
+      "keywords": [
+        "مواد",
+        "كورسات",
+        "مدرسين",
+        "متابعة",
+        "المناهج",
+        "courses"
+      ]
     }
   ]
 }
