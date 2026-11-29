@@ -1,0 +1,36 @@
+@font-face { font-family: 'Cairo'; src: url('fonts/Cairo.ttf') format('truetype'); font-weight: 200 1000; font-display: swap; }
+@font-face { font-family: 'Lalezar'; src: url('fonts/Lalezar.ttf') format('truetype'); font-display: swap; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: 'Cairo', system-ui, sans-serif; background: #FBF7EE; color: #0F2A33; min-height: 100vh; background-image: linear-gradient(rgba(15,42,51,.045) 1px, transparent 1px); background-size: 100% 30px; }
+a { color: inherit; text-decoration: none; }
+@keyframes bob { 0%,100% { transform: translateY(0) rotate(var(--r,0deg)); } 50% { transform: translateY(-8px) rotate(calc(var(--r,0deg) + 6deg)); } }
+.glyph { position: fixed; font-family: 'Lalezar', 'Cairo', sans-serif; line-height: 1; animation: bob 6s ease-in-out infinite; pointer-events: none; z-index: 0; }
+.wrap { position: relative; z-index: 1; max-width: 520px; margin: 0 auto; padding: 16px 16px 40px; display: flex; flex-direction: column; gap: 14px; }
+.top { display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 18px; padding: 10px 14px; box-shadow: 0 2px 10px rgba(15,42,51,.05); }
+.top img { width: 36px; height: 36px; }
+.top b { font-weight: 900; font-size: 17px; }
+.top small { display: block; font-size: 11px; color: #5A6B70; }
+.card { position: relative; background: #fff; border-radius: 20px; padding: 18px 40px 18px 18px; box-shadow: 0 4px 18px rgba(15,42,51,.07); border-top: 5px solid var(--accent, #4C5BD4); background-image: linear-gradient(rgba(15,42,51,.05) 1px, transparent 1px); background-size: 100% 28px; }
+.card .mline { position: absolute; right: 24px; top: 0; bottom: 0; width: 2px; background: rgba(224,96,126,.35); }
+.tags { display: flex; gap: 8px; flex-wrap: wrap; }
+.tag { font-size: 12px; font-weight: 800; background: #F3EEE2; color: #4A5B60; border-radius: 8px; padding: 2px 10px; }
+.tag.acc { background: var(--soft, #4C5BD41A); color: var(--accent, #4C5BD4); }
+h1 { margin: 8px 0 2px; font-size: 24px; font-weight: 900; line-height: 1.4; }
+.sub { font-size: 14px; color: #5A6B70; }
+.btn { display: flex; align-items: center; gap: 12px; padding: 16px; border-radius: 16px; text-align: right; font-family: inherit; width: 100%; border: 2px solid #E6DFCF; background: #fff; color: #0F2A33; }
+.btn svg { flex-shrink: 0; }
+.btn b { display: block; font-size: 16px; font-weight: 800; }
+.btn span { display: block; font-size: 12px; color: #5A6B70; }
+.btn.pdf { border: 0; background: #0B7F60; color: #fff; box-shadow: 0 6px 16px rgba(11,127,96,.25); }
+.btn.pdf span { color: #D6F3E9; }
+.btn.off { border-style: dashed; border-color: #D9CFB8; opacity: .75; pointer-events: none; }
+.h2 { font-weight: 800; font-size: 15px; margin-top: 4px; }
+.stickies { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-top: 8px; }
+.sticky { position: relative; padding: 18px 12px 12px; border-radius: 4px; box-shadow: 0 4px 10px rgba(15,42,51,.1); display: flex; flex-direction: column; gap: 4px; }
+.sticky .tape { position: absolute; top: -8px; left: 50%; width: 46px; height: 14px; margin-left: -23px; }
+.sticky b { font-size: 14px; font-weight: 800; line-height: 1.4; }
+.sticky span { font-size: 12px; }
+.foot { text-align: center; font-size: 12px; color: #5A6B70; margin-top: 8px; }
+.msg { background: #fff; border: 2px dashed #D9CFB8; border-radius: 16px; padding: 20px; text-align: center; font-weight: 700; color: #4A5B60; }
+@media (prefers-reduced-motion: reduce) { .glyph { animation: none; } }
