@@ -103,7 +103,7 @@
 
   const BUTTONS = { pdf: 'دليل الخطوات', video: 'شوفها في دقيقة', original: 'الشرح الكامل من سكوليرا', videoSoon: 'الفيديو جاي قريب' };
   // الزراير في lessons.json ممكن تبقى نص أو { label, soon }. الإيموجي اللي في الأول بيتشال لأن البرنامج بيحط أيقونات SVG مكانه
-  function cleanLabel(t) { return String(t || '').replace(/^[\s\p{Extended_Pictographic}‍️]+/u, '').trim(); }
+  function cleanLabel(t) { return String(t || '').replace(/^[\s\p{Extended_Pictographic}\u200d\ufe0f]+/u, '').trim(); }
   function normButtons(b) {
     const out = Object.assign({}, BUTTONS);
     if (!b || typeof b !== 'object') return out;
@@ -185,14 +185,20 @@
     return abs(v.url || v.path || '');
   }
   function lessonUrl(l) { return CONFIG.PAGES_BASE + 'l/?id=' + encodeURIComponent(l.id); }
+  // لينك مباشر لملف الـ PDF (بيفتح الملف على طول من غير صفحة)
+  function pdfDirectUrl(l) {
+    const p = String(l.pdf || '');
+    if (/^https?:\/\//i.test(p)) return p;
+    return CONFIG.PAGES_BASE + p.replace(/^\.?\//, '').split('/').map(encodeURIComponent).join('/');
+  }
 
   function waLink(text, number) {
     return 'https://wa.me/' + (number || '') + '?text=' + encodeURIComponent(text);
   }
-  function shareText(l) {
-    return 'السلام عليكم\n' +
-      'ده درس "' + l.title + '" خطوة بخطوة (' + pathLine(l) + '):\n' +
-      lessonUrl(l);
+  function shareText(l, withLink) {
+    return 'السلام عليكم ورحمة الله\n\n' +
+      'ده درس "' + l.title + '" خطوة بخطوة' + (withLink ? ':\n' + pdfDirectUrl(l) : '.') + '\n\n' +
+      'ياريت حضراتكم تتابعوه، ولو محتاجين أي حاجة إحنا موجودين في مساعدتكم في أي وقت.';
   }
   function requestText(o) {
     const lines = ['السلام عليكم يا أحمد،', 'محتاج درس جديد في البوصلة:'];
@@ -209,7 +215,7 @@
   const STOP = new Set(['ازاي', 'إزاي', 'ازاى', 'كيف', 'عايز', 'عاوز', 'محتاج', 'ممكن', 'اعمل', 'أعمل', 'يعني', 'في', 'من', 'على', 'علي', 'عن', 'الى', 'إلى', 'لل', 'و', 'او', 'أو', 'ايه', 'إيه', 'فين', 'هو', 'هي', 'انا', 'أنا', 'ده', 'دي', 'اللي', 'عشان', 'علشان', 'بتاع', 'بتاعة', 'لو', 'سمحت', 'طريقة', 'ازاى']);
   function norm(s) {
     return String(s || '')
-      .replace(/[ً-ٰٟـ]/g, '') // تشكيل وتطويل
+      .replace(/[\u064B-\u065F\u0670\u0640]/g, '') // تشكيل وتطويل
       .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي')
       .replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
       .toLowerCase();
@@ -272,7 +278,7 @@
   root.Compass = {
     CONFIG, I, SYSTEMS, TYPES, ROLES, roleOf, roleKey, BUTTONS,
     normalizeData, journeyFor, stepsText, pathLine, crumb,
-    pdfUrl, originalUrl, videoUrl, lessonUrl, waLink, shareText, requestText, requestLink,
+    pdfUrl, pdfDirectUrl, originalUrl, videoUrl, lessonUrl, waLink, shareText, requestText, requestLink,
     search, tokens, glyphsHTML, esc, PAL,
   };
 })(typeof window !== 'undefined' ? window : globalThis);
