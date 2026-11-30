@@ -1,45 +1,50 @@
 # Skolera Academy Content
 
-دروس شرح سيستم LMS و ERP (ملفات PDF) + ملف lessons.json بقائمة الدروس.
+دروس شرح سيستم LMS و ERP (ملفات PDF وفيديوهات) + ملف `lessons.json` بقائمة الدروس اللي برنامج «بوصلة سكوليرا» بيقراها.
 
 ---
 
 ## حالة الدروس (آخر تحديث: 2026-11-30)
 
-### ✅ مرفوع على الأبلكيشن (12 درس)
+> ده المرجع الوحيد لحالة الدروس. أي حد أو أي أكونت Claude بيشتغل على الريبو يراجعه الأول، ويحدّثه في نفس الـ commit اللي بيرفع فيه درس.
 
-| # | السيستم | الدرس | الـ id |
-|---|---|---|---|
-| 1 | LMS | تسجيل غياب الطلاب يدوي | `lms-admin-attendance-manual` |
-| 2 | LMS | إرسال إعلان جديد | `lms-admin-announcements-send` |
-| 3 | LMS | عرض المواد ومتابعة المدرسين | `lms-admin-courses-view` |
-| 4 | LMS | استخراج يوزرنيم وباسورد الطلاب (3 طرق) | `lms-admin-reports-student-credentials` |
-| 5 | ERP | إضافة ولي أمر جديد | `erp-affairs-parents-add` |
-| 6 | ERP | إضافة طالب جديد | `erp-affairs-students-add` |
-| 7 | ERP | تعيين مادة اختيارية لطالب واحد | `erp-affairs-electives-assign-student` |
-| 8 | ERP | تعيين المدرسين ورئيس القسم على المادة | `erp-affairs-subjects-assign-teachers` |
-| 9 | ERP | نقل الطلاب لصف أو فصل تاني | `erp-affairs-students-migrate` |
-| 10 | ERP | إضافة موظف جديد | `erp-hr-employees-add` |
-| 11 | ERP | أرشفة موظف | `erp-hr-employees-archive` |
-| 12 | ERP | تعيين مدرس على المواد من ملفه | `erp-hr-teachers-assign-subjects` |
+### ✅ مرفوع على الأبلكيشن (18 درس)
 
-> ملحوظة: فيه 7 فيديوهات ERP مرفوعة في `videos/erp/`، بس كلها لسه `"video": null` في `lessons.json`، يعني زرار الفيديو مش بيظهر.
-
-### ⏳ شروحات معمولة بس لسه مش على الأبلكيشن
-
-الملفات دي موجودة على جهاز أحمد في فولدر `Desktop\Skolera`. كلها معمولة لمدرسة أو جامعة معينة وفيها بيانات حقيقية، فلازم تتعدّل وتبقى عامة قبل ما تترفع، لأن الـ repo ده **public**.
-
-| # | السيستم | الدرس | معمول لـ | النوع | مكانه على الجهاز |
+| # | السيستم | النوع | الدرس | الـ id | فيديو |
 |---|---|---|---|---|---|
-| 1 | LMS (مدرس) | عمل كويز لفصل أو طلاب معينين | مدارس اسكندرية | PDF | `Skolera\` |
-| 2 | LMS (مدرس) | عمل Grade Item ورصد الدرجات | مدرسة ثمار | PDF + فيديو | `Skolera\Themar\` |
-| 3 | ERP | تغيير اسم مرحلة في الـ Helpdesk | مدارس اسكندرية | PDF | `Skolera\Alexindria School\` |
-| 4 | ERP | مراجعة بيانات الطلاب | – | PDF (عربي + إنجليزي) | `Skolera\` |
-| 5 | ERP (جامعة) | خطوات تعيين المواد للطلاب | جامعة رشيد | PDF | `Skolera\Rashid University\` |
-| 6 | ERP (جامعة) | استخراج بيانات الطلاب | جامعة رشيد | PDF | `Skolera\Rashid University\شئون الطلاب\` |
+| 1 | LMS | مدرسة | تسجيل غياب الطلاب يدوي | `lms-admin-attendance-manual` | — |
+| 2 | LMS | مدرسة | إرسال إعلان جديد | `lms-admin-announcements-send` | — |
+| 3 | LMS | مدرسة | عرض المواد ومتابعة المدرسين | `lms-admin-courses-view` | — |
+| 4 | LMS | مدرسة | استخراج يوزرنيم وباسورد الطلاب (3 طرق) | `lms-admin-reports-student-credentials` | — |
+| 5 | LMS | مدرسة | عمل كويز أونلاين لفصل أو لطلاب معينين | `lms-teacher-quizzes-create` | — |
+| 6 | LMS | مدرسة | عمل Grade Item ورصد الدرجات | `lms-teacher-grades-add-item` | ✅ |
+| 7 | ERP | مدرسة | إضافة ولي أمر جديد | `erp-affairs-parents-add` | ⚠️ |
+| 8 | ERP | مدرسة | إضافة طالب جديد | `erp-affairs-students-add` | ⚠️ |
+| 9 | ERP | مدرسة | تعيين مادة اختيارية لطالب واحد | `erp-affairs-electives-assign-student` | ⚠️ |
+| 10 | ERP | مدرسة | تعيين المدرسين ورئيس القسم على المادة | `erp-affairs-subjects-assign-teachers` | ⚠️ |
+| 11 | ERP | مدرسة | نقل الطلاب لصف أو فصل تاني | `erp-affairs-students-migrate` | ⚠️ |
+| 12 | ERP | مدرسة | إضافة موظف جديد | `erp-hr-employees-add` | ⚠️ |
+| 13 | ERP | مدرسة | أرشفة موظف | `erp-hr-employees-archive` | ⚠️ |
+| 14 | ERP | مدرسة | تعيين مدرس على المواد من ملفه | `erp-hr-teachers-assign-subjects` | — |
+| 15 | ERP | مدرسة | تغيير اسم مرحلة في Parent Helpdesk | `erp-helpdesk-stages-rename` | — |
+| 16 | ERP | جامعة | مراجعة بيانات الطالب وطباعة تقاريره | `erp-uni-students-review` | — |
+| 17 | ERP | جامعة | تصدير بيانات الطلاب في ملف Excel | `erp-uni-students-export` | — |
+| 18 | ERP | جامعة | تعيين المواد للطالب | `erp-uni-subjects-assign-student` | — |
 
-> دروس الجامعة (5 و6) ماتتحطش مع دروس المدارس (`"type": "school"`)، لأن سيستم الجامعة متظبط بشكل مختلف خالص.
+⚠️ = الفيديو مرفوع في `videos/erp/` بس لسه `"video": null` في `lessons.json`، فزرار الفيديو مش ظاهر.
 
-### طريقة التحديث
+### ⏳ لسه هتتعمل
 
-لما درس يترفع: احذف السطر بتاعه من جدول «⏳ لسه مش على الأبلكيشن»، وضيفه في جدول «✅ مرفوع» وفي `lessons.json`، وغيّر تاريخ آخر تحديث.
+| # | السيستم | الدرس | الحالة |
+|---|---|---|---|
+| – | LMS | دروس LMS اللي اتسحب صوتها من فيديوهات سكوليرا | القايمة لسه مش مكتوبة هنا، ضيفها |
+
+---
+
+## قواعد رفع درس
+
+1. **مفيش أي اسم مدرسة أو جامعة** في الدرس، لا في الكلام ولا في الصور ولا في الفيديو. لأن الريبو ده **public**. غطّي (blur) اسم الشركة اللي فوق على اليمين، واللوجو، واللينك (`xxx.skoleraerp.com`)، وأي إيميل فيه الدومين بتاع العميل.
+2. **دروس المدارس ودروس الجامعات منفصلين.** اكتب `"type": "school"` أو `"type": "university"`، ومتخلطش خطوات ده بده.
+3. **متكتبش أسماء تجريبية** زي `Test` في الأعمدة أو البيانات اللي في الصور. استخدم أسامي حقيقية الشكل زي `Quiz 1`.
+4. **الأماكن:** الـ PDF في `lessons/lms/` أو `lessons/erp/`، والفيديو في `videos/lms/` أو `videos/erp/`، واسم الملف هو الـ `id`.
+5. زوّد الدرس في `lessons.json` (شكل الحقول في README بتاع `skolera-compass`)، وحدّث الجداول اللي فوق وتاريخ آخر تحديث، في نفس الـ commit.

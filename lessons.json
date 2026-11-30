@@ -482,6 +482,221 @@
         "Tracking",
         "Reports"
       ]
+    },
+    {
+      "id": "lms-teacher-quizzes-create",
+      "system": "LMS",
+      "type": "school",
+      "role": "teacher",
+      "category": "الكويزات",
+      "title": "عمل كويز أونلاين لفصل أو لطلاب معينين",
+      "pdf": "lessons/lms/lms-teacher-quizzes-create.pdf",
+      "video": null,
+      "original": null,
+      "steps": 7,
+      "related": [
+        "lms-teacher-grades-add-item",
+        "lms-admin-courses-view"
+      ],
+      "keywords": [
+        "كويز",
+        "اختبار",
+        "امتحان",
+        "أونلاين",
+        "فصل",
+        "طلاب معينين",
+        "quiz",
+        "online quiz"
+      ],
+      "description": "هتعرف تعمل كويز أونلاين من جوه المادة وتبعته لفصل واحد، أو لكل الفصول، أو لطلاب معينين بس حتى لو في فصول مختلفة.",
+      "tags": [
+        "الكويزات",
+        "Online_Quizzes",
+        "Create_New_Quiz",
+        "Assigned_to_students",
+        "Check_All",
+        "Max_attempts",
+        "المدرس"
+      ]
+    },
+    {
+      "id": "lms-teacher-grades-add-item",
+      "system": "LMS",
+      "type": "school",
+      "role": "teacher",
+      "category": "الدرجات",
+      "title": "عمل Grade Item ورصد الدرجات",
+      "pdf": "lessons/lms/lms-teacher-grades-add-item.pdf",
+      "video": "videos/lms/lms-teacher-grades-add-item.mp4",
+      "original": null,
+      "steps": 8,
+      "related": [
+        "lms-teacher-quizzes-create",
+        "lms-admin-courses-view"
+      ],
+      "keywords": [
+        "درجات",
+        "رصد",
+        "عمود درجات",
+        "جريد",
+        "Gradebook",
+        "grade item",
+        "grades",
+        "درجة"
+      ],
+      "description": "هتعرف تعمل عمود درجات جديد (Grade Item) جوه الفصل، وتحط درجة لكل الطلاب مرة واحدة، وتعدّل درجة أي طالب.",
+      "tags": [
+        "الدرجات",
+        "Gradebook",
+        "Add_Grade_Item",
+        "Default_Value",
+        "Max_grade",
+        "View_Selected_Grades",
+        "المدرس"
+      ]
+    },
+    {
+      "id": "erp-helpdesk-stages-rename",
+      "system": "ERP",
+      "type": "school",
+      "role": "services",
+      "category": "الشكاوى والطلبات",
+      "title": "تغيير اسم مرحلة في Parent Helpdesk",
+      "pdf": "lessons/erp/erp-helpdesk-stages-rename.pdf",
+      "video": null,
+      "original": null,
+      "steps": 5,
+      "related": [
+        "erp-affairs-parents-add"
+      ],
+      "keywords": [
+        "هيلب ديسك",
+        "تذاكر",
+        "شكاوى",
+        "مرحلة",
+        "حالة التذكرة",
+        "helpdesk",
+        "ticket",
+        "stage"
+      ],
+      "description": "هتعرف تغيّر اسم أي مرحلة من مراحل تذاكر أولياء الأمور (زي Blocked لـ Action taken) بالإنجليزي والعربي.",
+      "tags": [
+        "Parent_Helpdesk",
+        "Ticket_Stages",
+        "Configuration",
+        "Helpdesk_Manager",
+        "الترجمة",
+        "التذاكر"
+      ]
+    },
+    {
+      "id": "erp-uni-students-review",
+      "system": "ERP",
+      "type": "university",
+      "role": "affairs",
+      "category": "الطلاب",
+      "title": "مراجعة بيانات الطالب وطباعة تقاريره",
+      "pdf": "lessons/erp/erp-uni-students-review.pdf",
+      "video": null,
+      "original": null,
+      "steps": 6,
+      "related": [
+        "erp-uni-students-export",
+        "erp-uni-subjects-assign-student"
+      ],
+      "keywords": [
+        "مراجعة",
+        "بيانات الطالب",
+        "كلية",
+        "شئون الطلاب",
+        "طباعة",
+        "كارنيه",
+        "إفادة",
+        "student"
+      ],
+      "description": "هتعرف تختار الكليات، وتدوّر على أي طالب وتراجع بياناته تاب تاب، وتطبعله الكارنيه أو الإفادة.",
+      "tags": [
+        "الطلاب",
+        "SIS",
+        "الكليات",
+        "Student_ID_Card",
+        "Bonafide_Certificate",
+        "Library_ID_Card",
+        "الجامعة"
+      ]
+    },
+    {
+      "id": "erp-uni-students-export",
+      "system": "ERP",
+      "type": "university",
+      "role": "affairs",
+      "category": "الطلاب",
+      "title": "تصدير بيانات الطلاب في ملف Excel",
+      "pdf": "lessons/erp/erp-uni-students-export.pdf",
+      "video": null,
+      "original": null,
+      "steps": 4,
+      "related": [
+        "erp-uni-students-review",
+        "erp-uni-subjects-assign-student"
+      ],
+      "keywords": [
+        "تصدير",
+        "اكسل",
+        "إكسل",
+        "شيت",
+        "بيانات الطلاب",
+        "كل الطلاب",
+        "export",
+        "excel"
+      ],
+      "description": "هتعرف تنزّل بيانات كل الطلاب (أو طلاب كلية معينة) في ملف Excel واحد عشان تراجعهم مرة واحدة.",
+      "tags": [
+        "الطلاب",
+        "Export",
+        "Excel",
+        "XLSX",
+        "Select_all",
+        "Template",
+        "Learners",
+        "الجامعة"
+      ]
+    },
+    {
+      "id": "erp-uni-subjects-assign-student",
+      "system": "ERP",
+      "type": "university",
+      "role": "affairs",
+      "category": "المواد",
+      "title": "تعيين المواد للطالب",
+      "pdf": "lessons/erp/erp-uni-subjects-assign-student.pdf",
+      "video": null,
+      "original": null,
+      "steps": 12,
+      "related": [
+        "erp-uni-students-review",
+        "erp-uni-students-export"
+      ],
+      "keywords": [
+        "تعيين مواد",
+        "تسجيل مواد",
+        "مادة اختيارية",
+        "مادة إجبارية",
+        "كوهورت",
+        "دفعة",
+        "cohort",
+        "elective"
+      ],
+      "description": "هتعرف تضيف مواد إجبارية أو اختيارية لطالب في الجامعة، وتختارله الدفعة (Cohort) الصح وتحفظ.",
+      "tags": [
+        "المواد",
+        "Education_Details",
+        "Compulsory_Subjects",
+        "Elective_Subjects",
+        "Cohort",
+        "Search_More",
+        "الجامعة"
+      ]
     }
   ]
 }
