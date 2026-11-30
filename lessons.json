@@ -446,6 +446,42 @@
         "Batch",
         "Search_More"
       ]
+    },
+    {
+      "id": "lms-admin-reports-student-credentials",
+      "system": "LMS",
+      "type": "school",
+      "role": "admin",
+      "category": "التقارير",
+      "title": "استخراج يوزرنيم وباسورد الطلاب (3 طرق)",
+      "pdf": "lessons/lms/lms-admin-reports-student-credentials.pdf",
+      "video": null,
+      "original": null,
+      "steps": 10,
+      "related": [
+        "erp-affairs-students-add",
+        "erp-affairs-parents-add"
+      ],
+      "keywords": [
+        "يوزرنيم",
+        "باسورد",
+        "كلمة السر",
+        "بيانات الدخول",
+        "كارت الطالب",
+        "حسابات الطلاب",
+        "credentials",
+        "username",
+        "password"
+      ],
+      "description": "هتعرف تطلع اليوزرنيم والباسورد بتوع الطلاب من الـ LMS بـ 3 طرق: بالاسم أو الكود، المدرسة كلها في شيت إكسل، أو بفترة زمنية للطلاب الجداد.",
+      "tags": [
+        "التقارير",
+        "Analysis_and_Reports",
+        "Students_Credentials_Card",
+        "Users_Credentials_Excel_Sheet",
+        "Tracking",
+        "Reports"
+      ]
     }
   ]
 }
