@@ -186,7 +186,8 @@
         "Is_Emergency_Contact",
         "Username",
         "Relation_with_Student"
-      ]
+      ],
+      "original_video": "videos/erp/erp-affairs-parents-add.mp4"
     },
     {
       "id": "erp-affairs-students-add",
@@ -225,7 +226,8 @@
         "Student_Level",
         "Unlock",
         "Username"
-      ]
+      ],
+      "original_video": "videos/erp/erp-affairs-students-add.mp4"
     },
     {
       "id": "erp-affairs-electives-assign-student",
@@ -260,7 +262,8 @@
         "Search_More",
         "Group_By",
         "Batch"
-      ]
+      ],
+      "original_video": "videos/erp/erp-affairs-electives-assign-student.mp4"
     },
     {
       "id": "erp-affairs-subjects-assign-teachers",
@@ -297,7 +300,8 @@
         "رئيس_القسم",
         "Batch",
         "Configuration"
-      ]
+      ],
+      "original_video": "videos/erp/erp-affairs-subjects-assign-teachers.mp4"
     },
     {
       "id": "erp-affairs-students-migrate",
@@ -332,7 +336,8 @@
         "To_Batch",
         "Unassign_Elective_Subjects",
         "Transfer_Elective_Subjects"
-      ]
+      ],
+      "original_video": "videos/erp/erp-affairs-students-migrate.mp4"
     },
     {
       "id": "erp-hr-employees-add",
@@ -370,7 +375,8 @@
         "Admin",
         "HoD_Username",
         "Work_Email"
-      ]
+      ],
+      "original_video": "videos/erp/erp-hr-employees-add.mp4"
     },
     {
       "id": "erp-hr-employees-archive",
@@ -404,7 +410,8 @@
         "Departure_Reason",
         "Unarchive",
         "الأرشفة"
-      ]
+      ],
+      "original_video": "videos/erp/erp-hr-employees-archive.mp4"
     },
     {
       "id": "erp-hr-teachers-assign-subjects",
