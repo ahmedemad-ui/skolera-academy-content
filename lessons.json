@@ -148,6 +148,297 @@
         "Quizzes",
         "Question_Bank"
       ]
+    },
+    {
+      "id": "erp-affairs-parents-add",
+      "system": "ERP",
+      "type": "school",
+      "role": "affairs",
+      "roles": [
+        "affairs"
+      ],
+      "category": "أولياء الأمور",
+      "title": "إضافة ولي أمر جديد",
+      "pdf": "lessons/erp/erp-affairs-parents-add.pdf",
+      "video": null,
+      "original": null,
+      "steps": 6,
+      "related": [
+        "erp-affairs-students-add"
+      ],
+      "keywords": [
+        "ولي أمر",
+        "ولي امر",
+        "اب",
+        "ام",
+        "اضافة",
+        "اضيف",
+        "تسجيل",
+        "كود العيلة",
+        "parent"
+      ],
+      "description": "هتعرف تضيف ولي أمر جديد على السيستم، وتربطه بولاده عن طريق كود العيلة.",
+      "tags": [
+        "أولياء_الأمور",
+        "Parents",
+        "Family_Code",
+        "كود_العيلة",
+        "Is_Emergency_Contact",
+        "Username",
+        "Relation_with_Student"
+      ]
+    },
+    {
+      "id": "erp-affairs-students-add",
+      "system": "ERP",
+      "type": "school",
+      "role": "affairs",
+      "roles": [
+        "affairs"
+      ],
+      "category": "الطلاب",
+      "title": "إضافة طالب جديد",
+      "pdf": "lessons/erp/erp-affairs-students-add.pdf",
+      "video": null,
+      "original": null,
+      "steps": 9,
+      "related": [
+        "erp-affairs-parents-add",
+        "erp-affairs-electives-assign-student"
+      ],
+      "keywords": [
+        "طالب",
+        "طالب جديد",
+        "اضافة",
+        "اضيف",
+        "تسجيل",
+        "حساب طالب",
+        "student"
+      ],
+      "description": "هتعرف تعمل حساب لطالب جديد: بياناته الشخصية، وربطه بولي أمره، والقسم والمرحلة والصف والفصل بتوعه.",
+      "tags": [
+        "الطلاب",
+        "SIS",
+        "Education_Details",
+        "Family_Code",
+        "Student_Batch",
+        "Student_Level",
+        "Unlock",
+        "Username"
+      ]
+    },
+    {
+      "id": "erp-affairs-electives-assign-student",
+      "system": "ERP",
+      "type": "school",
+      "role": "affairs",
+      "roles": [
+        "affairs"
+      ],
+      "category": "المواد",
+      "title": "تعيين مادة اختيارية لطالب واحد",
+      "pdf": "lessons/erp/erp-affairs-electives-assign-student.pdf",
+      "video": null,
+      "original": null,
+      "steps": 10,
+      "related": [
+        "erp-affairs-students-add",
+        "erp-affairs-students-migrate"
+      ],
+      "keywords": [
+        "مادة اختيارية",
+        "اختياري",
+        "دين",
+        "مواد",
+        "تعيين",
+        "elective"
+      ],
+      "description": "هتعرف تضيف مادة اختيارية (زي مادة الدين) لطالب واحد من ملفه.",
+      "tags": [
+        "المواد_الاختيارية",
+        "Elective_Subjects",
+        "Search_More",
+        "Group_By",
+        "Batch"
+      ]
+    },
+    {
+      "id": "erp-affairs-subjects-assign-teachers",
+      "system": "ERP",
+      "type": "school",
+      "role": "affairs",
+      "roles": [
+        "affairs"
+      ],
+      "category": "المواد",
+      "title": "تعيين المدرسين ورئيس القسم على المادة",
+      "pdf": "lessons/erp/erp-affairs-subjects-assign-teachers.pdf",
+      "video": null,
+      "original": null,
+      "steps": 9,
+      "related": [
+        "erp-hr-teachers-assign-subjects",
+        "erp-hr-employees-add"
+      ],
+      "keywords": [
+        "مدرس",
+        "تعيين",
+        "رئيس قسم",
+        "مادة",
+        "فصول",
+        "teacher",
+        "hod"
+      ],
+      "description": "هتعرف تحدد مين المدرس اللي بيدرّس مادة معينة، ولأنهي فصول، ومين رئيس القسم بتاعها.",
+      "tags": [
+        "Subjects",
+        "Teachers",
+        "HoD",
+        "رئيس_القسم",
+        "Batch",
+        "Configuration"
+      ]
+    },
+    {
+      "id": "erp-affairs-students-migrate",
+      "system": "ERP",
+      "type": "school",
+      "role": "affairs",
+      "roles": [
+        "affairs"
+      ],
+      "category": "الطلاب",
+      "title": "نقل الطلاب لصف أو فصل تاني",
+      "pdf": "lessons/erp/erp-affairs-students-migrate.pdf",
+      "video": null,
+      "original": null,
+      "steps": 8,
+      "related": [
+        "erp-affairs-electives-assign-student"
+      ],
+      "keywords": [
+        "نقل",
+        "تنقيل",
+        "ترحيل",
+        "صف",
+        "فصل",
+        "migration"
+      ],
+      "description": "هتعرف تنقل طالب أو أكتر لصف جديد، أو لفصل تاني في نفس الصف، مرة واحدة.",
+      "tags": [
+        "Student_Migration",
+        "نقل_الطلاب",
+        "To_Level",
+        "To_Batch",
+        "Unassign_Elective_Subjects",
+        "Transfer_Elective_Subjects"
+      ]
+    },
+    {
+      "id": "erp-hr-employees-add",
+      "system": "ERP",
+      "type": "school",
+      "role": "hr",
+      "roles": [
+        "hr"
+      ],
+      "category": "الموظفين",
+      "title": "إضافة موظف جديد",
+      "pdf": "lessons/erp/erp-hr-employees-add.pdf",
+      "video": null,
+      "original": null,
+      "steps": 6,
+      "related": [
+        "erp-hr-teachers-assign-subjects",
+        "erp-hr-employees-archive"
+      ],
+      "keywords": [
+        "موظف",
+        "موظف جديد",
+        "مدرس",
+        "اضافة",
+        "تعيين",
+        "employee"
+      ],
+      "description": "هتعرف تعمل حساب لموظف جديد: مدرس، أو رئيس قسم، أو إداري.",
+      "tags": [
+        "Human_Resources",
+        "Employees",
+        "Roles",
+        "Teacher",
+        "HoD",
+        "Admin",
+        "HoD_Username",
+        "Work_Email"
+      ]
+    },
+    {
+      "id": "erp-hr-employees-archive",
+      "system": "ERP",
+      "type": "school",
+      "role": "hr",
+      "roles": [
+        "hr"
+      ],
+      "category": "الموظفين",
+      "title": "أرشفة موظف",
+      "pdf": "lessons/erp/erp-hr-employees-archive.pdf",
+      "video": null,
+      "original": null,
+      "steps": 9,
+      "related": [
+        "erp-hr-employees-add"
+      ],
+      "keywords": [
+        "أرشفة",
+        "ارشفة",
+        "موظف",
+        "استقالة",
+        "ترك الشغل",
+        "archive"
+      ],
+      "description": "هتعرف تأرشف موظف ساب الشغل وتسجل سبب وتاريخ تركه، أو تأرشف أكتر من موظف مرة واحدة.",
+      "tags": [
+        "Archive",
+        "Employee_Termination",
+        "Departure_Reason",
+        "Unarchive",
+        "الأرشفة"
+      ]
+    },
+    {
+      "id": "erp-hr-teachers-assign-subjects",
+      "system": "ERP",
+      "type": "school",
+      "role": "hr",
+      "roles": [
+        "hr"
+      ],
+      "category": "الموظفين",
+      "title": "تعيين مدرس على المواد من ملفه",
+      "pdf": "lessons/erp/erp-hr-teachers-assign-subjects.pdf",
+      "video": null,
+      "original": null,
+      "steps": 8,
+      "related": [
+        "erp-affairs-subjects-assign-teachers",
+        "erp-hr-employees-add"
+      ],
+      "keywords": [
+        "مدرس",
+        "تعيين",
+        "مواد",
+        "فصول",
+        "ملف المدرس",
+        "teacher"
+      ],
+      "description": "هتعرف تعيّن مدرس على مادة وفصول من ملف المدرس نفسه في صفحة الموظفين.",
+      "tags": [
+        "Teacher_Subjects",
+        "Human_Resources",
+        "Batch",
+        "Search_More"
+      ]
     }
   ]
 }
